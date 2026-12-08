@@ -48,22 +48,24 @@ jobs:
     steps:
       # Checkout action repository
       - name: Checkout action repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: node-modules/github-actions
           path: action_repo
           ref: ${{ inputs.action_ref }}
+          persist-credentials: true
 
       # Checkout project repository
       - name: Checkout project repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: main_repo
           token: ${{ secrets.GIT_TOKEN }}
+          persist-credentials: true
 
       # Setup Node.js environment
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           package-manager-cache: false
 

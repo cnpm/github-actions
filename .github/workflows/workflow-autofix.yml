@@ -1,0 +1,26 @@
+name: workflow-autofix
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+
+permissions:
+  contents: read
+
+jobs:
+  workflow-autofix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout Git Source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check workflow pinning, injection and credentials
+        uses: fitzyracing1/workflow-autofix@5fedf6a455f26efbb611e3ab955a2eb8fb4f223d # v0.1.1
+        with:
+          mode: check
+          sponsor-note: false
