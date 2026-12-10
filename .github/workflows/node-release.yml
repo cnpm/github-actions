@@ -28,8 +28,8 @@ on:
 
       action_ref:
         type: string
-        description: 'Branch name for node-modules/github-actions, for test purpose'
-        default: master
+        description: 'Optional ref of node-modules/github-actions to check out the scripts from, for testing. When empty (the default), the scripts are checked out from the same repository and commit as this reusable workflow.'
+        default: ''
 
 jobs:
   Release:
@@ -51,9 +51,9 @@ jobs:
       - name: Checkout action repository
         uses: actions/checkout@v7
         with:
-          repository: node-modules/github-actions
+          repository: ${{ inputs.action_ref != '' && 'node-modules/github-actions' || job.workflow_repository }}
           path: action_repo
-          ref: ${{ inputs.action_ref }}
+          ref: ${{ inputs.action_ref != '' && inputs.action_ref || job.workflow_sha }}
 
       # Checkout project repository
       - name: Checkout project repository
